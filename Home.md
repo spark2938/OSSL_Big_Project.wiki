@@ -35,3 +35,4 @@
 
 
 ### + [개발일지](https://github.com/Gogumalang/OSSL_Big_Project/wiki/%EA%B0%9C%EB%B0%9C%EC%9D%BC%EC%A7%80)
+### + [Review](https://github.com/Gogumalang/OSSL_Big_Project/wiki/Review)
