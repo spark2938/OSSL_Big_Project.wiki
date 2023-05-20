@@ -1,4 +1,5 @@
 # [ 서버 관리자 + 게임 유저 ] 공통 기능
+## 등록되어있는 선수들을 정보를 검색하거나 추가,수정 등등의 기능을 하는 함수들.
 
 update_player(node *h); // 선수 정보 수정 함수
 
@@ -22,6 +23,11 @@ sell_player(node *h,int *account,int n); // 선수 판매 함수
 
 cmp_player(node *h); // 선수 비교 함수 
 
+read_all_players(node *h); // 모든 선수 정보를 보는 함수
+
+
+
+# Client의 계정을 받고, 그 계정이 입력하는 메뉴를 받는 기능
 
 
 server_login(); // 서버 로그인 함수 
@@ -29,14 +35,15 @@ server_login(); // 서버 로그인 함수
 select_server(); // 서버 메뉴 함수 
 
 
-
 select_client(); // 유저 메뉴 함수 
+
+
+# 선수들 저장 형태를 조정하는 함수
 
 deallocation(node *h); // 링크드 리스트 할당을 해제 함수
 
-read_all_players(node *h); // 모든 선수 정보를 보는 함수
 
-
+# 유저 계정을 등록, 로그인 혹은 데이터를 로딩하는 기능
 
 int sign_in_or_up(); // 회원가입 로그인 선택하기 
 
