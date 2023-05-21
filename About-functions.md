@@ -9,28 +9,28 @@
 
 (사진 엄청 간단히 설명)
    
-    * delete_player(node *h); // 선수 정보 삭제 함수 
+    * delete_player(node *h) 
 
-    👉안녕
+    👉입력받은 선수의 정보를 삭제한다. --> 입력받은 선수가 텍스트 파일에 있는지 찾아보고 삭제.
 
 '
 
-     * open_file(node *h); //  선수 정보를 리스트에 저장하는 함수
+     * open_file(node *h)
 
-     👉
+     👉선수 정보를 리스트에 저장한다. 
 
     
 '    
 
-      * server_filesave(node *h); // 리스트에 저장된 선수 정보를 파일에 저장하는 함수
+      * server_filesave(node *h)
 
-    👉
+    👉리스트에 저장된 선수 정보를 파일에 저장한다.
 
 '
    
-    * data_player(node *t); // 선수들의 상세 정보를 출력하는 함수 
+    * data_player(node *t)
 
-    👉
+    👉 선수들의 상세 정보, 포지션별 세부 스텟까지 포함하여 출력한다
 '
    
     * read_player(node *h); // 선수 정보를 포지션 별로 구분하여 볼 수 있는 함수 
