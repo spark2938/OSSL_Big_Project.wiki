@@ -33,39 +33,38 @@
     👉 선수들의 상세 정보, 포지션별 세부 스텟까지 포함하여 출력한다
 '
    
-    * read_player(node *h); // 선수 정보를 포지션 별로 구분하여 볼 수 있는 함수 
+    * read_player(node *h)
 
-    👉
+    👉 입력받은 포지션의 선수들을 출력해준다
 '
    
-    * read_squad(node *h,int n); // 자신의 스쿼드를 볼 수 있는 함수 
+    * read_squad(node *h,int n) 
 
-    👉
+    👉 해당 유저가 구매한 선수들 = 스쿼드를 출력해준다
 '
    
-    * buy_player(node *h,int *account,int n); // 선수 구입 함수
+    * buy_player(node *h,int *account,int n)
 
-    👉
+    👉선수의 이름을 검색하여 구매할 수 있다. 
+       1) 유저가 가지고 있는 돈이 얼마인지도 확인하여, 가격 > 잔고 이면 구매할 수 없다 \
+       2) 이미 팔려있다면 살 수 없다.
+           
 '
    
-    * sell_player(node *h,int *account,int n); // 선수 판매 함수 
+    * sell_player(node *h,int *account,int n)
 
-    👉
+    👉 팔려고 하는 선수의 이름을 입력받아 팔 수 있다. 판매 후에는 그 가격만큼 잔고에 돈이 추가된다. 
 '
    
-    * sell_player(node *h,int *account,int n); // 선수 판매 함수
+   
+    * cmp_player(node *h)
 
-    👉
+    👉 두 선수의 각 능력치를 비교하여 볼 수 있고, 한 선수에 대한 세부사항을 볼 수도 있다.
 '
    
-    * cmp_player(node *h); // 선수 비교 함수 
+    * read_all_players(node *h)
 
-    👉
-'
-   
-    * read_all_players(node *h); // 모든 선수 정보를 보는 함수
-
-    👉
+    👉모든 포지션 선수들을 출력해준다. 순서는 Striker  ->  Defender -> GoalKeeper 순으로 출력
 
 
 ***
