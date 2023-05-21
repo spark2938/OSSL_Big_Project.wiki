@@ -11,6 +11,9 @@
 ***
 
 ### ● [간단한 사용법](https://github.com/Gogumalang/OSSL_Big_Project/wiki/%EC%82%AC%EC%9A%A9%EB%B2%95)
-### ● [개발일지](https://github.com/Gogumalang/OSSL_Big_Project/wiki/%EA%B0%9C%EB%B0%9C%EC%9D%BC%EC%A7%80)
 ### ● [(Detail)About-functions](https://github.com/Gogumalang/OSSL_Big_Project/wiki/About-functions)
+
+***
+
+### ● [개발일지](https://github.com/Gogumalang/OSSL_Big_Project/wiki/%EA%B0%9C%EB%B0%9C%EC%9D%BC%EC%A7%80)
 ### ● [Review](https://github.com/Gogumalang/OSSL_Big_Project/wiki/Review)
