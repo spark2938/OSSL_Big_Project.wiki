@@ -69,9 +69,10 @@
 '
       
 
-          * random_stat_allocation(int *s,int n)
+     * random_stat_allocation(int *s,int n)
 
-           👉
+      👉 선수들의 포지션을 가격별로 임의로 정해주는 함수.
+
 ***
 
 # 2. Client의 계정을 받고, 그 계정이 입력하는 메뉴를 받는 기능
@@ -123,7 +124,7 @@
     * sign_in()
 
     👉유저 회원가입을 하는 함수.
-       받는 정보로는 ID , Password를 받는다. 
+       받는 정보로는 ID , Password가 있다.. 
        ID : 가입하려고 하는 ID가 이미 txt파일에 존재하면 해당 ID로 만들 수 없다.
        Password : 입력하고 확인을 목적으로 한 번 더 입력을 받는다.
 '
