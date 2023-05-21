@@ -1,5 +1,5 @@
 # 공통 기능
-## 1. 기본 프로그램
+## 1. 기본 프로그램 (Menu-Driven , Log in)
 
     * server_login()
 
@@ -27,23 +27,6 @@
 ![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/fbc37004-011c-4bf6-a474-338a24b38200)
 ➡️유저 로그인 한 뒤, 유저가 사용할 수 있는 메뉴들이 나온다.
 
-
-    * get_account(int n)
-
-    👉 [유저가 로그인할 때 실행되는 함수] 
-        txt 파일에 저장되어있는 해당 유저의 잔고를 불러온다. 
-'
-   
-    * save_account(int u,int n)
-
-    👉 [ 유저가 로그아웃할 때 실행되는 함수] 
-        현재 로그인 되어있는 user의 account 정보들을 txt파일에 업로드한다.
-
-![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/46152e8b-cd45-4c96-bc8f-79ffb8b809f5)
-
-➡️유저가 로그아웃할 때 account.txt파일에 해당 유저의 account를 업데이트한다.
-
-
    
     * sign_in_or_up()
 
@@ -58,6 +41,10 @@
        받는 정보로는 ID , Password가 있다.. 
        ID : 가입하려고 하는 ID가 이미 txt파일에 존재하면 해당 ID로 만들 수 없다.
        Password : 입력하고 확인을 목적으로 한 번 더 입력을 받는다.
+       
+       회원가입을 성공하면, login_info.txt 에는 ID와 Password, Usernum(각 유저들마다 가지고 있는 고유 key 값 : 선수의 구매 여부를 파악함)이 저장된다.
+                       account.txt 에는 default로 3000을 저장한다. 
+
 
 ![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/5a7f48ab-c8f3-4c57-965b-0801e45d4338)
 
@@ -87,9 +74,12 @@
 
 # 2. 서버 관리자
 
-     *  reset_data(node *t,node *h)
+     *  reset_data(node *t,node *h) 
 
-    👉 서버 관리자로 로그인하였을 때, 업데이트된 linked lists를 가져온다.
+    👉 현재 프로그램에서 사용되는 선수 file을 demo file의 내용으로 업데이트 하는 함수다. 어느정도의 주기마다 축구 웹사이트에서 크롤링을 해서 demo file에 저장을 한다. 
+       함수를 실행하면, 기존 파일과 demo 파일과 일치하는 선수들은 구매내역이 그대로 유지된다. 반면 일치하지 않으면, 구매내역은 사라지게 된다. 
+       (각 포지션 별 선수 상위 50명을 뽑기 때문에 기존 파일에 있던 선수의 가치가 하락해 상위 50위 안에 들지 못하면 이 프로그램에서 실행될 수 없다.) 
+       선수 가격은 웹사이트의 내용을 따르기 때문에, 변동되는 것 까지 반영한다. 선수의 능력치 또한 변동되도록 구성했다. 
 
 '
 
@@ -119,17 +109,12 @@
 
 '
 
+    * read_all_players(node *h)
 
-     * open_file(node *h)
+    👉모든 포지션 선수들을 출력해준다. 순서는 Striker  ->  Defender -> GoalKeeper 순으로 출력
 
-     👉선수 정보를 리스트에 저장한다. 
 
-    
-'    
 
-      * server_filesave(node *h)
-
-    👉리스트에 저장된 선수 정보를 파일에 저장한다.
 
 
 ***
@@ -153,6 +138,8 @@
        3) 해당 선수의 이름이 보이지 않으면 구매할 수 없다
        + 구매 후, 잔고까지 출력시킨다.
 
+       구매가 완료되었다면, 로그인한 계정의 usernum가 선수 정보에 기입되고, 잔고는 선수의 가격만큼 차감되어, 종료 후 파일에 저장된다. 
+
 1) 
 ![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/60365395-a71f-44d6-9dee-456a762cda99)
 
@@ -173,7 +160,8 @@
 
     * sell_player(node *h,int *account,int n)
 
-    👉 팔려고 하는 선수의 이름을 입력받아 팔 수 있다. 판매 후에는 그 가격만큼 잔고에 돈이 추가된다. 
+    👉 팔려고 하는 선수의 이름을 입력받아 팔 수 있다. 
+       판매 후에는 선수의 정보에는 로그인 한 계정의 usernum에서 0(구매되지 않음)으로 변경되고, 선수의 가격만큼 잔고에 돈이 추가되어 종료 후 파일에 저장된다. 
 ![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/e3a8eb6f-ce48-40ff-9e83-4a2fbe264838)
 
 ➡️Dejan Kulusevski 선수를 판매한다
@@ -182,10 +170,6 @@
 
 ➡️유저 Squad에서 해당 선수를 삭제한다.
    
-
-    * read_all_players(node *h)
-
-    👉모든 포지션 선수들을 출력해준다. 순서는 Striker  ->  Defender -> GoalKeeper 순으로 출력
 
 
     * data_player(node *t)
@@ -226,18 +210,61 @@
 
 ***
 
-# 4. 그 외
+# 4. Sub 함수 또는 프로그램을 실행할 때 default로 실행되는 함수
 
+    * init()
+    👉링크드 리스트 선언 함수
+
+' 
+
+    * open_file(node *h)
+
+    👉프로그램을 실행하면, 선수 파일을 열어 선수 정보를 링크드 리스트로 구성된 구조체에 저장한다. 
+
+    
+'    
+
+    * server_filesave(node *h)
+
+    👉 프로그램을 종료를 할 때, 실행되고 변동된 구조체의 내용을 선수 파일에 저장한다. 
+
+' 
 
     * deallocation(node *h)
 
-    👉선수들의 저장 형태가 linked list로 되어있는데, link가 다시 되어야 할 때 할당을 해제하고 다시 연결하기 위해 사용되는 함수.
+    👉 프로그램을 종료 할 때, 동적 할당으로 이루어진 링크드 리스트를 해제하는 작업이다. 
 
 '
-     * random_stat_allocation(int *s,int n)
+    * random_stat_allocation(int *s,int n)
 
-      👉 선수들의 능력치를 선수의 가격에 따라 임의로 정해주는 함수.
+    👉 reset 함수를 실행할 때 사용되는 sub함수이다. 각 가격 별로 평균 능력치는 동일하지만, 개별 능력치는 어느정도 다양성을 부여하고 싶었다.
+       기본적으로 평균 능력치는 가격 차가 발생할 때마다, -2를 주었다. 
+       개별 능력치는 rand()와 srand()를 사용하여, 능력치가 다양한 범주 내에서 할당되도록 구현하였다. 
+
 '
+
+    * find_name(node *h) 
+    👉 선수의 이름을 검색하여, 해당 선수의 구조체를 반환하는 함수이다. 
+       선수의 이름이 파일에 저장될 때, 대문자, 소문자, 영어가 아닌 문자(ex : è) 들이 섞여 있어서 이름 전체를 정확하게 쓰기에는 사용자들이 불편할 것 같았다. 
+       그래서 어느정도의 편의성을 확보하기 위해 strcasestr 함수를 사용하였다. 
+
+    * get_account(int n)
+
+    👉 account.txt 파일에 로그인 한 해당 유저의 잔고를 가져온다. 
+        
+'
+   
+    * save_account(int u,int n)
+
+    👉 프로그램 종료 후, 해당 유저의 변동된 잔고를 account.txt파일에 업로드한다.
+        
+
+![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/46152e8b-cd45-4c96-bc8f-79ffb8b809f5)
+
+➡️유저가 로그아웃할 때 account.txt파일에 해당 유저의 account를 업데이트한다.
+
+       
+
 
 ***
 
