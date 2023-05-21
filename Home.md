@@ -11,6 +11,7 @@
 ***
 
 ### ● [간단한 사용법](https://github.com/Gogumalang/OSSL_Big_Project/wiki/%EC%82%AC%EC%9A%A9%EB%B2%95)
+### ● [(Detail)About-functions](https://github.com/Gogumalang/OSSL_Big_Project/wiki/About-functions)
 
 ***
 
