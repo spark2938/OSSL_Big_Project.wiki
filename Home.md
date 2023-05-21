@@ -8,6 +8,7 @@
 - 유저가 되어 선수를 사고 팔 수 있습니다.
 - 자신만의 스쿼드를 만들고 팀을 짜보세요!
 
+***
 
 ### ● [간단한 사용법](https://github.com/Gogumalang/OSSL_Big_Project/wiki/%EC%82%AC%EC%9A%A9%EB%B2%95)
 ### ● [개발일지](https://github.com/Gogumalang/OSSL_Big_Project/wiki/%EA%B0%9C%EB%B0%9C%EC%9D%BC%EC%A7%80)
