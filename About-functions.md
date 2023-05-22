@@ -6,16 +6,13 @@
     👉서버 관리자로서 로그인 할 때 사용되는 함수. 
        관리자는 1명으로 , 아이디와 비밀번호가 정해져있다.
        버전 업데이트를 자동으로 하면서 로그인 한다.
-
-![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/bf6c6fc0-ab15-4549-9abd-893561f8f113)
-
-➡️서버 관리자로 로그인하고, 자동으로 버전 업데이트한다.
    
     * select_server()
 
     👉 서버 관리자로 로그인을 하였을 때, 관리자로서 사용할 수 있는 메뉴들을 출력하고 입력받아 기능을 수행한다.
 
 ![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/c1f31e9c-150f-4ccd-863d-022460c3c5bd)
+
 ➡️서버 관리자로 로그인 한 뒤, 서버 관리자가 사용할 수 있는 메뉴들이 나온다.
 
 
@@ -25,7 +22,8 @@
     👉 게임 유저(사용자)로 로그인 하였을 때, 유저가 사용할 수 있는 메뉴들을 출력하고 입력받아 기능을 수행한다.
 
 ![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/fbc37004-011c-4bf6-a474-338a24b38200)
-➡️유저 로그인 한 뒤, 유저가 사용할 수 있는 메뉴들이 나온다.
+
+➡️유저로 로그인 한 뒤, 유저가 사용할 수 있는 메뉴들이 나온다.
 
    
     * sign_in_or_up()
@@ -76,10 +74,16 @@
 
      *  reset_data(node *t,node *h) 
 
-    👉 현재 프로그램에서 사용되는 선수 file을 demo file의 내용으로 업데이트 하는 함수다. 어느정도의 주기마다 축구 웹사이트에서 크롤링을 해서 demo file에 저장을 한다. 
+    👉 현재 프로그램에서 사용되는 선수 file을 demo file의 내용으로 업데이트 하는 함수다. 
+       어느정도의 주기마다 축구 웹사이트에서 크롤링을 해서 demo file에 저장을 한다. 
        함수를 실행하면, 기존 파일과 demo 파일과 일치하는 선수들은 구매내역이 그대로 유지된다. 반면 일치하지 않으면, 구매내역은 사라지게 된다. 
        (각 포지션 별 선수 상위 50명을 뽑기 때문에 기존 파일에 있던 선수의 가치가 하락해 상위 50위 안에 들지 못하면 이 프로그램에서 실행될 수 없다.) 
        선수 가격은 웹사이트의 내용을 따르기 때문에, 변동되는 것 까지 반영한다. 선수의 능력치 또한 변동되도록 구성했다. 
+> 실행 전 파일
+![image](https://github.com/Gogumalang/OSSL_Big_Project/blob/main/screenshot/smain/1%EB%B2%88%EC%8B%A4%ED%96%89%EC%A0%84%ED%8C%8C%EC%9D%BC.png)
+
+> 실행 후 파일 
+![image](https://github.com/Gogumalang/OSSL_Big_Project/blob/main/screenshot/smain/1%EB%B2%88%EC%8B%A4%ED%96%89%ED%9B%84%ED%8C%8C%EC%9D%BC.png)
 
 '
 
@@ -98,7 +102,7 @@
 
 
    
-        * update_player(node *h)
+    * update_player(node *h)
 
     👉 입력받은 선수의 정보를 수정한다  --> 포지션 정보를 입력받아서, 각 포지션마다 필요한 능력치도 함께 수정한다.   
      
@@ -111,7 +115,7 @@
 
     * read_all_players(node *h)
 
-    👉모든 포지션 선수들을 출력해준다. 순서는 Striker  ->  Defender -> GoalKeeper 순으로 출력
+    👉모든 선수들을 출력한다. 순서는 Striker  ->  Defender -> GoalKeeper 순으로 출력
 
 
 
@@ -123,10 +127,10 @@
 
       * read_squad(node *h,int n) 
 
-    👉 해당 유저가 구매한 선수들(=스쿼드)를 출력해준다
+    👉 해당 유저가 구매한 선수들(=스쿼드)을 출력해준다
 ![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/c3361be4-efaa-4d5d-8556-14561db37ce6)
 
-➡️현재 로그인 되어있는 유저가 가지고 있 선수들을 포지션 별로 보여준다. 
+➡️현재 로그인 되어있는 유저가 가지고 있는 선수들을 포지션 별로 보여준다. 
 
 
    
@@ -150,12 +154,12 @@
 2)
 ![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/5227ef71-4ea6-492a-96ea-3414c2c97a5f)
 
-➡️ben 선수를 구매하려고 했는데 이미 팔려있어서 구매할 수 없다.
+➡️ben으로 검색한 선수를 구매하려고 했는데 이미 팔려있어서 구매할 수 없다.
 
 3)
 ![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/037c48e4-cdc7-4282-805c-984cf839b9e9)
 
-➡️reo라는 선수는 존재하지 않는다.
+➡️이름에서 reo라는 단어가 들어간 선수는 존재하지 않는다.
 
 
     * sell_player(node *h,int *account,int n)
@@ -171,37 +175,29 @@
 ➡️유저 Squad에서 해당 선수를 삭제한다.
    
 
-
-    * data_player(node *t)
-
-    👉 선수들의 상세 정보, 포지션별 세부 스텟까지 포함하여 출력한다
-
-![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/e9b96ee6-e301-4144-a8c2-146e679b64b3)
-➡️Haaland 선수의 세부 정보를 볼 수 있다.
-
-➡️ 포지션 별로 선수들을 출력했을 때는 나오지 않았던 세부 능력치와 전체 스텟도 볼 수 있다.
-
-
-
-
     * read_player(node *h)
 
-    👉 입력받은 포지션의 선수들을 출력해준다
+    👉 입력받은 포지션의 선수들을 출력해준다 
 ![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/8dfb4909-f680-454a-b259-842348de3b79)
 
 ➡️원하는 포지션의 선수들을 볼 수 있다.
-
+➡️ 누군가가 구매를 했다면 해당 선수는 보여주지 않는다. 
 ➡️사진같은 경우에는 포지션이 골키퍼인 선수들 출력하고있다. 
 
 
    
     * cmp_player(node *h)
 
-    👉 두 선수의 각 능력치를 비교하여 볼 수 있고, 한 선수에 대한 세부사항을 볼 수도 있다.
+    👉 두 선수의 각 능력치를 비교하여 볼 수 있거나, 한 선수에 대한 세부사항을 보여준다.
 
 ![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/fd701d5e-9e60-43ac-a54b-a2f3b1fc57db)
 
-➡️ halland 선수와 saka 선수의 세부 정보들을 비교할 수 있다.
+➡️ 선수 간 비교를 선택한 경우 : halland 선수와 saka 선수의 세부 정보들을 비교할 수 있다.
+
+![image](https://github.com/Gogumalang/OSSL_Big_Project/assets/74346735/e9b96ee6-e301-4144-a8c2-146e679b64b3)
+➡️Haaland 선수의 세부 정보를 볼 수 있다.
+
+➡️ 세부 정보만 확인하는 것을 선택한 경우 : 포지션 별로 선수들을 출력했을 때는 나오지 않았던 세부 능력치와 평균 능력치도 볼 수 있다.
 
 
  ' 
@@ -235,8 +231,8 @@
     👉 프로그램을 종료 할 때, 동적 할당으로 이루어진 링크드 리스트를 해제하는 작업이다. 
 
 '
-    * random_stat_allocation(int *s,int n)
 
+    * random_stat_allocation(int *s,int n)
     👉 reset 함수를 실행할 때 사용되는 sub함수이다. 각 가격 별로 평균 능력치는 동일하지만, 개별 능력치는 어느정도 다양성을 부여하고 싶었다.
        기본적으로 평균 능력치는 가격 차가 발생할 때마다, -2를 주었다. 
        개별 능력치는 rand()와 srand()를 사용하여, 능력치가 다양한 범주 내에서 할당되도록 구현하였다. 
